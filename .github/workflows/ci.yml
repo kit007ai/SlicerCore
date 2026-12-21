@@ -9,12 +9,15 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-15]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-15]
         vtk-tag: ['9.6.2']
         include: # OS name to ciwheelbuild platform name
           - os: ubuntu-latest
             platform-tag: manylinux_2_28_x86_64
             build-target: "cp310-manylinux_x86_64"
+          - os: ubuntu-24.04-arm
+            platform-tag: manylinux_2_28_aarch64
+            build-target: "cp310-manylinux_aarch64"
           - os: windows-latest
             platform-tag: win_amd64
             build-target: "cp310-win_amd64"

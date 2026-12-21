@@ -45,7 +45,7 @@ jobs:
       use-cache: true
     
   build-ubuntu-latest:
-    if: ${{ inputs.os == 'ubuntu-latest' }}
+    if: ${{ startsWith(inputs.os, 'ubuntu') }}
     uses: ./.github/workflows/build-wheels-linux.yml
     with:
       vtk-tag: ${{ inputs.vtk-tag }}
